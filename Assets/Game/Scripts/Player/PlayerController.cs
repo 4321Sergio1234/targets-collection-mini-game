@@ -1,6 +1,7 @@
 using UnityEngine;
 using Game.Core.Interfaces;
 using Game.Data;
+using Game.Core.UI;
 
 namespace Game.Player
 {
@@ -9,6 +10,12 @@ namespace Game.Player
   {
     [Header("Settings")]
     [SerializeField] private float rotationSpeed = 10f;
+
+    [Header("Scene References")]
+    [Tooltip("Drag the Floating Text child object here.")]
+    [SerializeField] private FloatingText floatingScoreText;
+
+    public FloatingText FloatingScoreText => floatingScoreText;
     
     private float _moveSpeed; 
     private float _baseMoveSpeed;

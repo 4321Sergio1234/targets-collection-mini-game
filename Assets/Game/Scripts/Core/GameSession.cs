@@ -2,44 +2,53 @@ using UnityEngine;
 using Game.Data;
 using Game.Content;
 using Game.Player;
+using Game.Core.UI;
 
 namespace Game.Core
 {
   public class GameSession : MonoBehaviour
   {
-    [Header("Configuration")]
+    [Header("Dependencies")]
     [SerializeField] private GameConfig currentConfig;
-
-    [Header("Scene References")]
     [SerializeField] private LevelSpawner spawner;
     [SerializeField] private PlayerController player;
+    [SerializeField] private GameUI gameUI;
 
     private float _timeElapsed;
     private int _currentScore;
-    private bool _isGameActive;
+    private bool _isGameActive = false;
 
     private void Start()
     {
-      StartGame();
+      player.enabled = false; 
+
+      gameUI.Initialize();
+      gameUI.OnStartClicked += HandleStartGame;
+      
+      if (player.FloatingScoreText != null)
+      {
+        gameUI.AssignPlayerText(player.FloatingScoreText);
+      }
+      else
+      {
+        Debug.LogError("Player is missing FloatingText reference!");
+      }
     }
 
-    private void StartGame()
+    private void HandleStartGame()
     {
       _isGameActive = true;
       _timeElapsed = 0;
       _currentScore = 0;
 
       player.Initialize(currentConfig);
+      player.enabled = true;
 
       spawner.Initialize(currentConfig);
       spawner.SpawnLevel();
-      
       spawner.OnItemRemoved += HandleItemRemoved;
-    }
 
-    private void OnDestroy()
-    {
-      if (spawner != null) spawner.OnItemRemoved -= HandleItemRemoved;
+      gameUI.ShowHUD();
     }
 
     private void Update()
@@ -51,7 +60,8 @@ namespace Game.Core
     private void HandleItemRemoved(int score)
     {
       _currentScore += score;
-      Debug.Log($"Score Update: {_currentScore}");
+      
+      gameUI.UpdateScore(_currentScore);
 
       if (currentConfig.WinCondition.IsLevelComplete(spawner.ActiveCount, _timeElapsed))
       {
@@ -62,17 +72,14 @@ namespace Game.Core
     private void EndGame()
     {
       _isGameActive = false;
-      Debug.Log($"<color=green>LEVEL COMPLETED!</color>");
-      Debug.Log($"Final Score: {_currentScore}");
-      Debug.Log($"Time: {_timeElapsed:F2}s");
-      
-      // TODO: Show Win UI here
+      player.enabled = false;
+      gameUI.ShowWinScreen(_currentScore, _timeElapsed);
     }
     
-    public void AddScore(int amount)
+    private void OnDestroy()
     {
-      _currentScore += amount;
-      Debug.Log($"Score: {_currentScore}");
+      if (spawner != null) spawner.OnItemRemoved -= HandleItemRemoved;
+      if (gameUI != null) gameUI.OnStartClicked -= HandleStartGame;
     }
   }
 }
