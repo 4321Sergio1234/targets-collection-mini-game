@@ -48,8 +48,11 @@ namespace Game.Core
       _timeElapsed += Time.deltaTime;
     }
 
-    private void HandleItemRemoved()
+    private void HandleItemRemoved(int score)
     {
+      _currentScore += score;
+      Debug.Log($"Score Update: {_currentScore}");
+
       if (currentConfig.WinCondition.IsLevelComplete(spawner.ActiveCount, _timeElapsed))
       {
         EndGame();

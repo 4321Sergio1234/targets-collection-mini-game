@@ -12,7 +12,7 @@ namespace Game.Content
     [SerializeField] private GameConfig config;
     [SerializeField] private Transform container;
 
-    public event Action OnItemRemoved; 
+    public event Action<int> OnItemRemoved;
 
     private ObjectPool<ItemBase> _yellowPool;
     private ObjectPool<ItemBase> _bluePool;
@@ -62,7 +62,7 @@ namespace Game.Content
 
       _activeCount--;
       
-      OnItemRemoved?.Invoke(); 
+      OnItemRemoved?.Invoke(item.ScoreValue); 
     }
   }
 }

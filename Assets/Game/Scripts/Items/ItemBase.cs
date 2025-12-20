@@ -9,6 +9,8 @@ namespace Game.Content.Items
   {
     [SerializeField] protected int scoreValue = 1;
 
+    public int ScoreValue => scoreValue;
+
     public event Action<ItemBase> OnCollected;
 
     public void Collect(PlayerController player)
