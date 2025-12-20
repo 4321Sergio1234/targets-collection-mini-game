@@ -11,38 +11,34 @@ namespace Game.Player
     [SerializeField] private float rotationSpeed = 10f;
     
     private float _moveSpeed; 
-    private float _defaultSize;
+    private float _baseMoveSpeed;
+    private float _baseSize;
 
     private Rigidbody _rb;
     private Vector2 _moveInput;
     private InputSystem_Actions _controls;
     private Transform _cameraTransform;
-    
     private Coroutine _activeEffectCoroutine;
 
     public void Initialize(GameConfig config)
     {
-      _moveSpeed = config.DefaultMoveSpeed;
-      _defaultSize = config.DefaultSize;
+      _baseMoveSpeed = config.DefaultMoveSpeed;
+      _baseSize = config.DefaultSize;
 
-      SetSpeed(_moveSpeed);
-      SetSize(_defaultSize);
+      ResetStats();
+    }
+
+    private void ResetStats()
+    {
+      SetSpeed(_baseMoveSpeed);
+      SetSize(_baseSize);
     }
 
     private void Awake()
     {
       _rb = GetComponent<Rigidbody>();
       _controls = new InputSystem_Actions();
-      
-      if (Camera.main != null)
-      {
-        _cameraTransform = Camera.main.transform;
-      }
-      else
-      {
-        Debug.LogError("Main Camera is missing! Player cannot move correctly.");
-      }
-
+      if (Camera.main != null) _cameraTransform = Camera.main.transform;
       _rb.useGravity = true;
       _rb.constraints = RigidbodyConstraints.FreezeRotation; 
     }
@@ -50,15 +46,9 @@ namespace Game.Player
     private void OnEnable() => _controls.Enable();
     private void OnDisable() => _controls.Disable();
 
-    private void Update()
-    {
-      _moveInput = _controls.Player.Move.ReadValue<Vector2>();
-    }
+    private void Update() => _moveInput = _controls.Player.Move.ReadValue<Vector2>();
 
-    private void FixedUpdate()
-    {
-      Move(_moveInput);
-    }
+    private void FixedUpdate() => Move(_moveInput);
 
     private void OnTriggerEnter(Collider other)
     {
@@ -74,15 +64,12 @@ namespace Game.Player
 
       Vector3 forward = _cameraTransform.forward;
       Vector3 right = _cameraTransform.right;
-
-      forward.y = 0;
-      right.y = 0;
-      forward.Normalize();
-      right.Normalize();
+      forward.y = 0; right.y = 0;
+      forward.Normalize(); right.Normalize();
 
       Vector3 moveDir = (forward * direction.y + right * direction.x).normalized;
-      
       Vector3 targetPosition = _rb.position + moveDir * _moveSpeed * Time.fixedDeltaTime;
+      
       _rb.MovePosition(targetPosition);
 
       Quaternion targetRotation = Quaternion.LookRotation(moveDir);
@@ -90,27 +77,27 @@ namespace Game.Player
     }
 
     public void SetSpeed(float speed) => _moveSpeed = speed;
-
     public void SetSize(float factor) => transform.localScale = Vector3.one * factor;
 
     public void ApplyTemporaryEffect(float speedMult, float sizeMult, float duration)
     {
       if (_activeEffectCoroutine != null) StopCoroutine(_activeEffectCoroutine);
+      
       _activeEffectCoroutine = StartCoroutine(EffectRoutine(speedMult, sizeMult, duration));
     }
 
     private System.Collections.IEnumerator EffectRoutine(float speedMult, float sizeMult, float time)
     {
-      float baseSpeed = _moveSpeed; 
-      float baseSize = _defaultSize;
+      float newSpeed = _baseMoveSpeed * speedMult;
+      float newSize = _baseSize * sizeMult;
 
-      SetSpeed(baseSpeed * speedMult);
-      SetSize(baseSize * sizeMult);
+      SetSpeed(newSpeed);
+      SetSize(newSize);
 
       yield return new WaitForSeconds(time);
 
-      SetSpeed(baseSpeed);
-      SetSize(baseSize);
+      ResetStats();
+      _activeEffectCoroutine = null;
     }
   }
 }
