@@ -74,6 +74,9 @@ namespace Game.Core
       _isGameActive = false;
       player.enabled = false;
       gameUI.ShowWinScreen(_currentScore, _timeElapsed);
+
+      Debug.Log($"Total time: {_timeElapsed:F2}s");
+      Debug.Log($"Total score: {_currentScore}");
     }
     
     private void OnDestroy()

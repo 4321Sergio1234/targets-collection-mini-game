@@ -154,7 +154,7 @@ MonoBehaviour:
   scoreValue: 1
   floatingText: {fileID: 3420362439637569433}
   speedMultiplier: 2
-  duration: 5
+  duration: 10
 --- !u!135 &3906504754475008505
 SphereCollider:
   m_ObjectHideFlags: 0
