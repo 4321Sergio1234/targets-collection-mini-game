@@ -804,6 +804,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6962591951689731312, guid: 1612a268179e14d41bde3c0c28885968, type: 3}
   m_PrefabInstance: {fileID: 2880181364397879656}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1227159195
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1227159197}
+  - component: {fileID: 1227159198}
+  m_Layer: 0
+  m_Name: VFX_Pool_Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1227159197
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227159195}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.25612, y: 0, z: 7.65557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1227159198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227159195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c6855d1784ff469c93509b210471a3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.VFX.VFXPooler
+  pools:
+  - type: 1
+    prefab: {fileID: 7076358934305640078, guid: 32d03275bc10e477da87f9d7a33fed8e, type: 3}
+    size: 5
 --- !u!1 &1243379509
 GameObject:
   m_ObjectHideFlags: 0
@@ -1123,6 +1171,56 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f67b6ebfc76804fe8a8fe5f885efff00, type: 3}
+--- !u!1 &1658222931
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1658222932}
+  - component: {fileID: 1658222933}
+  m_Layer: 0
+  m_Name: SFX_Pool_Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1658222932
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658222931}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.25611, y: 0, z: 7.65558}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1658222933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658222931}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57765ffa979b748a1b8586088264c046, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.SFX.SfxPool
+  soundLibrary:
+  - type: 1
+    clip: {fileID: 8300000, guid: a6d7bfb80469348aba52b27bf46c5328, type: 3}
+    volume: 1
+    pitchVariance: 1.5
+  poolSize: 5
 --- !u!1 &1777612069
 GameObject:
   m_ObjectHideFlags: 0
@@ -1747,3 +1845,5 @@ SceneRoots:
   - {fileID: 1952015926}
   - {fileID: 1085350858}
   - {fileID: 1639196880}
+  - {fileID: 1227159197}
+  - {fileID: 1658222932}

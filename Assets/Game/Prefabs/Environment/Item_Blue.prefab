@@ -152,6 +152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Content.Items.ItemSizePenalty
   scoreValue: 1
+  vfxType: 1
+  sfxType: 1
+  soundVolume: 1
   floatingText: {fileID: 4203363750053278096}
   speedMultiplier: 0.5
   sizeMultiplier: 3

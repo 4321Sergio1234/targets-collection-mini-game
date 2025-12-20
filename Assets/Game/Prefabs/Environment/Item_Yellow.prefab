@@ -152,6 +152,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Content.Items.ItemSpeedBoost
   scoreValue: 1
+  vfxType: 1
+  sfxType: 1
+  soundVolume: 1
   floatingText: {fileID: 3420362439637569433}
   speedMultiplier: 2
   duration: 10

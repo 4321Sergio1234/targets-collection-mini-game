@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bd0c770202804d3ba9d489511e7f475, type: 3}
   m_Name: Level_01_Config
   m_EditorClassIdentifier: Assembly-CSharp::Game.Data.GameConfig
-  TargetCount: 5
+  TargetCount: 10
   SpawnAreaSize: {x: 16, y: 16}
   WinCondition: {fileID: 11400000, guid: adb408207da7b406cae184af620be0eb, type: 2}
   YellowItemPrefab: {fileID: 6417516848653829692, guid: 3912c236512f0402cb78506fae477e3f, type: 3}
