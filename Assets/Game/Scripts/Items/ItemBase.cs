@@ -32,8 +32,6 @@ namespace Game.Content.Items
     {
       ApplyEffect(player);
 
-      Debug.Log($"Collected! Score +{scoreValue}");
-
       OnCollected?.Invoke(this);
             
       gameObject.SetActive(false);
