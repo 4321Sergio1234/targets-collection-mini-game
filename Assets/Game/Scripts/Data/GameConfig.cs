@@ -28,5 +28,9 @@ namespace Game.Data
 		public float DefaultMoveSpeed = 5f;
 		public float DefaultSize = 1f;
 		public float SpeedBoostDuration = 10f;
+
+		[Header("Perfomance")]
+		[Tooltip("The baseline memory capacity. The pool expands during high load but shrinks back to this size when objects are returned.")]
+		public int PoolSize = 10;
 	}
 }

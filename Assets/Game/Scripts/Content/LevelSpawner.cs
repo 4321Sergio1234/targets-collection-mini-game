@@ -64,7 +64,7 @@ namespace Game.Content
       }
 
       // Create the pool
-      var pool = new ObjectPool<ItemBase>(itemScript, container, config.TargetCount);
+      var pool = new ObjectPool<ItemBase>(itemScript, container, config.PoolSize);
       
       // Map the TYPE to the POOL
       Type type = itemScript.GetType();
