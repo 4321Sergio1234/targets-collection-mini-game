@@ -3,97 +3,103 @@ using UnityEngine;
 
 namespace Game.Core.VFX
 {
-  public class VfxPool : MonoBehaviour
-  {
-    public static VfxPool Instance { get; private set; }
-
-    [System.Serializable]
-    public class PoolItem
+    /// <summary>
+    /// Manages Visual Effects using generic ObjectPools.
+    /// <para>
+    /// Maps <see cref="VfxType"/> enums to specific pools. 
+    /// Handles spawning and recycling of particle systems and visual prefabs.
+    /// </para>
+    /// </summary>
+    public class VfxPool : MonoBehaviour
     {
-      public VfxType type;
-      public GameObject prefab;
-      public int size = 20;
-    }
+        public static VfxPool Instance { get; private set; }
 
-    [SerializeField] private List<PoolItem> pools;
-
-    private Dictionary<VfxType, Queue<GameObject>> _poolDictionary;
-    private Dictionary<VfxType, GameObject> _prefabBackup;
-
-    private void Awake()
-    {
-      Instance = this;
-      InitializePools();
-    }
-
-    private void InitializePools()
-    {
-      _poolDictionary = new Dictionary<VfxType, Queue<GameObject>>();
-      _prefabBackup = new Dictionary<VfxType, GameObject>();
-
-      foreach (var item in pools)
-      {
-        if (item.type == VfxType.None) continue;
-
-        if (!_prefabBackup.ContainsKey(item.type))
+        [System.Serializable]
+        public class PoolConfig
         {
-          _prefabBackup.Add(item.type, item.prefab);
+            public VfxType type;
+            public GameObject prefab;
+            [Tooltip("The pool will auto-shrink back to this size if it expands.")]
+            public int targetSize = 20;
         }
 
-        Queue<GameObject> objectPool = new Queue<GameObject>();
-        for (int i = 0; i < item.size; i++)
+        [SerializeField] private List<PoolConfig> pools;
+
+        // Dictionary mapping Type -> Generic Pool Instance
+        // We pool 'Transform' because every GameObject has one, making it universally compatible.
+        private Dictionary<VfxType, ObjectPool<Transform>> _poolMap;
+
+        private void Awake()
         {
-          GameObject obj = CreateNewObject(item.prefab);
-          objectPool.Enqueue(obj);
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            Instance = this;
+            InitializePools();
         }
 
-        if (!_poolDictionary.ContainsKey(item.type))
+        private void InitializePools()
         {
-          _poolDictionary.Add(item.type, objectPool);
+            _poolMap = new Dictionary<VfxType, ObjectPool<Transform>>();
+
+            foreach (var config in pools)
+            {
+                if (config.type == VfxType.None) continue;
+
+                // Create a container object to keep the Scene Hierarchy clean
+                GameObject container = new GameObject($"Pool_{config.type}");
+                container.transform.SetParent(transform);
+
+                // Initialize the generic pool
+                var newPool = new ObjectPool<Transform>(
+                    config.prefab.transform, 
+                    container.transform, 
+                    config.targetSize
+                );
+
+                _poolMap.Add(config.type, newPool);
+            }
         }
-      }
+
+        /// <summary>
+        /// Spawns a VFX object from the pool.
+        /// </summary>
+        /// <param name="type">The VfxType to spawn.</param>
+        /// <param name="position">World position.</param>
+        /// <param name="rotation">World rotation.</param>
+        public void SpawnFromPool(VfxType type, Vector3 position, Quaternion rotation)
+        {
+            if (type == VfxType.None || !_poolMap.ContainsKey(type)) return;
+
+            // 1. Get object (Auto-Expands if needed)
+            Transform item = _poolMap[type].Get();
+
+            // 2. Position it
+            item.SetPositionAndRotation(position, rotation);
+
+            // 3. Configure Auto-Return
+            // We rely on the 'AutoReturnToPool' script on the prefab to handle the recycling.
+            if (item.TryGetComponent(out AutoReturnToPool returner))
+            {
+              returner.Type = type;
+            }
+            else
+            {
+              Debug.LogWarning($"VFX Prefab '{type}' is missing the 'AutoReturnToPool' component!");
+            }
+        }
+
+        /// <summary>
+        /// Returns an object to its specific pool. Called by AutoReturnToPool.cs.
+        /// </summary>
+        public void Return(Transform item, VfxType type)
+        {
+          if (_poolMap.TryGetValue(type, out var pool))
+          {
+            pool.Return(item);
+          }
+        }
     }
-
-    private GameObject CreateNewObject(GameObject prefab)
-    {
-      GameObject obj = Instantiate(prefab, transform);
-      obj.SetActive(false);
-      return obj;
-    }
-
-    public void SpawnFromPool(VfxType type, Vector3 position, Quaternion rotation)
-    {
-      if (type == VfxType.None) return;
-
-      if (!_poolDictionary.ContainsKey(type))
-      {
-        Debug.LogWarning($"Pool for VfxType '{type}' missing.");
-        return;
-      }
-
-      Queue<GameObject> queue = _poolDictionary[type];
-
-      if (queue.Count == 0)
-      {
-        if (_prefabBackup.ContainsKey(type))
-        {
-          GameObject newObj = CreateNewObject(_prefabBackup[type]);
-          queue.Enqueue(newObj);
-        }
-        else
-        {
-          Debug.LogError("Queue empty and no prefab backup found!");
-          return;
-        }
-      }
-
-      GameObject objectToSpawn = queue.Dequeue();
-
-      objectToSpawn.SetActive(true);
-      objectToSpawn.transform.position = position;
-      objectToSpawn.transform.rotation = rotation;
-
-      queue.Enqueue(objectToSpawn);
-    }
-  }
 }

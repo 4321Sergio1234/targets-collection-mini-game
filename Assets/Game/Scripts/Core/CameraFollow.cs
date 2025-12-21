@@ -14,9 +14,9 @@ namespace Game.Core
     {
       if (target == null)
       {
-          Debug.LogError("[CameraFollow] Target is missing! Assign the Player.");
-          enabled = false;
-          return;
+        Debug.LogError("[CameraFollow] Target is missing! Assign the Player.");
+        enabled = false;
+        return;
       }
 
       _offset = transform.position - target.position;

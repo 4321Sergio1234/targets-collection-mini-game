@@ -15,7 +15,6 @@ namespace Game.Content.Items
     [Header("VFX & SFX")]
     [SerializeField] private VfxType vfxType;
     [SerializeField] private SfxType sfxType;
-    [SerializeField] private float soundVolume = 1f;
     
     [Header("Scene References")]
     [Tooltip("Drag the Floating Text child object here.")]
