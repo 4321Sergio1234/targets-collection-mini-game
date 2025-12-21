@@ -10,12 +10,12 @@ namespace Game.Core.Visuals
     {
       if (Camera.main != null) 
       {
-          _camTransform = Camera.main.transform;
+        _camTransform = Camera.main.transform;
       }
     }
 
     private void LateUpdate()
-  {
+    {
       if (_camTransform == null) return;
 
       transform.forward = _camTransform.forward;

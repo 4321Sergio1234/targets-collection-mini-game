@@ -5,6 +5,12 @@ using UnityEngine.SceneManagement;
 
 namespace Game.Core.UI
 {
+  /// <summary>
+  /// Manages the UI flow, switching between Start, HUD, and Win screens.
+  /// <para>
+  /// Handles both Screen-Space UI (Canvas) and updates references to World-Space UI (FloatingText).
+  /// </para>
+  /// </summary>
   public class GameUI : MonoBehaviour
   {
     [Header("Screens")]
@@ -22,8 +28,14 @@ namespace Game.Core.UI
     [SerializeField] private TextMeshProUGUI winStatsLabel;
     [SerializeField] private FloatingText playerFloatingScore;
 
+    /// <summary>
+    /// Event fired when the player clicks the Start button.
+    /// </summary>
     public System.Action OnStartClicked;
 
+    /// <summary>
+    /// Sets up initial state and button listeners.
+    /// </summary>
     public void Initialize()
     {
       startScreen.SetActive(true);
@@ -33,10 +45,12 @@ namespace Game.Core.UI
       startButton.onClick.AddListener(() => OnStartClicked?.Invoke());
       restartButton.onClick.AddListener(() => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
 
-      if (joystickCanvas != null){
-        joystickCanvas.SetActive(false);
-      }
+      ToggleControls(false);
     }
+
+    /// <summary>
+    /// Connects the UI Manager to the Player's floating text component.
+    /// </summary>
     public void AssignPlayerText(FloatingText textComponent)
     {
       playerFloatingScore = textComponent;
@@ -52,9 +66,7 @@ namespace Game.Core.UI
       startScreen.SetActive(false);
       hudScreen.SetActive(true);
       UpdateScore(0);
-      if (joystickCanvas != null) {
-        joystickCanvas.SetActive(true);
-      }
+      ToggleControls(true);
     }
 
     public void UpdateScore(int currentScore)
@@ -67,14 +79,23 @@ namespace Game.Core.UI
       }
     }
 
+    /// <summary>
+    /// Helper to toggle the Joystick canvas safely.
+    /// </summary>
+    private void ToggleControls(bool isActive)
+    {
+        if (joystickCanvas != null)
+        {
+            joystickCanvas.SetActive(isActive);
+        }
+    }
+
     public void ShowWinScreen(int finalScore, float time)
     {
       hudScreen.SetActive(false);
       winScreen.SetActive(true);
-      if (joystickCanvas != null){
-        joystickCanvas.SetActive(false);
-      }
-      
+      ToggleControls(false);
+
       winStatsLabel.text = $"Score: {finalScore}\nTime: {time:F2}s";
     }
   }

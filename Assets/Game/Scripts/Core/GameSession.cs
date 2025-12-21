@@ -6,6 +6,15 @@ using Game.Core.UI;
 
 namespace Game.Core
 {
+  /// <summary>
+  /// The central controller (Mediator) for the game loop.
+  /// <para>
+  /// Responsibilities:
+  /// 1. Initializes dependencies (Player, Spawner, UI).
+  /// 2. Manages Game State (Start, Play, Win).
+  /// 3. Tracks global stats (Time, Score).
+  /// </para>
+  /// </summary>
   public class GameSession : MonoBehaviour
   {
     [Header("Dependencies")]
@@ -35,6 +44,9 @@ namespace Game.Core
       }
     }
 
+    /// <summary>
+    /// Transition from Main Menu to Gameplay state.
+    /// </summary>
     private void HandleStartGame()
     {
       _isGameActive = true;
@@ -57,6 +69,10 @@ namespace Game.Core
       _timeElapsed += Time.deltaTime;
     }
 
+    /// <summary>
+    /// Callback triggered when the Spawner reports an item has been collected/destroyed.
+    /// </summary>
+    /// <param name="score">The value of the collected item.</param>
     private void HandleItemRemoved(int score)
     {
       _currentScore += score;

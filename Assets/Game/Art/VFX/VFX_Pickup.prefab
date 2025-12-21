@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3077428555956891305}
   - component: {fileID: 4267104420540363338}
   - component: {fileID: 5061861832778856332}
-  - component: {fileID: 5978119507536001829}
+  - component: {fileID: 1356415160680268559}
   m_Layer: 0
   m_Name: VFX_Pickup
   m_TagString: Untagged
@@ -4895,7 +4895,7 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!114 &5978119507536001829
+--- !u!114 &1356415160680268559
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4904,7 +4904,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7076358934305640078}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3adcd00387773455c92a2f3d7edd2b9a, type: 3}
+  m_Script: {fileID: 11500000, guid: 301685dc5f223420cbc09c4b326156f4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.AutoDisable
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Core.AutoReturnToPool
   delay: 2
