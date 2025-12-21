@@ -2,23 +2,29 @@ using UnityEngine;
 
 namespace Game.Core.Visuals
 {
+  /// <summary>
+  /// Forces the object to face the camera at all times.
+  /// <para>
+  /// Optimized to use Rotation Copying rather than Forward Vector calculation.
+  /// </para>
+  /// </summary>
   public class Billboard : MonoBehaviour
   {
-    private Transform _camTransform;
+    private Transform _mainCameraTransform;
 
-    private void Start()
+    private void Awake()
     {
       if (Camera.main != null) 
       {
-        _camTransform = Camera.main.transform;
+        _mainCameraTransform = Camera.main.transform;
       }
     }
 
     private void LateUpdate()
     {
-      if (_camTransform == null) return;
+      if (_mainCameraTransform == null) return;
 
-      transform.forward = _camTransform.forward;
+      transform.rotation = _mainCameraTransform.rotation;
     }
   }
 }

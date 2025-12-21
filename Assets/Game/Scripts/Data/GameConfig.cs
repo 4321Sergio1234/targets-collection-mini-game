@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Game.Data
 {
+	/// <summary>
+	/// A data container for Game Balance settings.
+	/// </summary>
 	[CreateAssetMenu(fileName = "GameConfig", menuName = "Game/GameConfig")]
 	public class GameConfig : ScriptableObject
 	{
