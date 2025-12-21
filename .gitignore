@@ -5,8 +5,20 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
-.DS_Store
+
 .vscode/
 *.slnx
 *.csproj
 *.sln
+# Unity Android Build Artifacts
+.utmp/
+.gradle/
+
+# Secrets
+*.keystore
+*.keystore.meta
+*.aab
+*.apk
+
+# OS Junk
+.DS_Store
